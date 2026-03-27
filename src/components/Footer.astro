@@ -1,0 +1,50 @@
+---
+import { siteConfig } from "../config/site";
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>{siteConfig.title}</strong>
+      <p>{siteConfig.description}</p>
+    </div>
+    <div>
+      <span>作者</span>
+      <p>{siteConfig.author}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    margin-top: 4rem;
+    padding: 1.4rem 0 3rem;
+  }
+
+  .wrap {
+    width: min(1120px, calc(100vw - 2rem));
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--muted);
+  }
+
+  strong,
+  span {
+    color: var(--ink);
+  }
+
+  p {
+    margin: 0.45rem 0 0;
+    max-width: 42ch;
+  }
+
+  @media (max-width: 720px) {
+    .wrap {
+      flex-direction: column;
+    }
+  }
+</style>
+

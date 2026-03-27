@@ -1,0 +1,197 @@
+---
+import { getCollection } from "astro:content";
+import ArticleCard from "../components/ArticleCard.astro";
+import QuestionCard from "../components/QuestionCard.astro";
+import TopicCard from "../components/TopicCard.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { sortByPublishDateDesc } from "../lib/content";
+import { withBase } from "../lib/paths";
+
+const allQuestions = sortByPublishDateDesc(await getCollection("questions"));
+const allArticles = sortByPublishDateDesc(await getCollection("articles"));
+const topics = await getCollection("topics");
+
+const latestQuestions = allQuestions.slice(0, 3);
+const featuredArticles = allArticles.filter((entry) => entry.data.featured).slice(0, 2);
+const featuredTopics = topics.slice(0, 6);
+---
+
+<BaseLayout>
+  <section class="page-wrap">
+    <div class="hero-panel">
+      <p class="eyebrow">Agent Interview Content Engine</p>
+      <h1>把 Agent 面试题做成持续吸粉的内容资产</h1>
+      <p class="hero-copy">
+        这个站点把题库、专题和长文放进统一内容系统。你可以先人工整理高质量答案，再稳定转成文章、卡片和私域引流入口。
+      </p>
+      <div class="hero-actions">
+        <a class="button-link" href={withBase("/questions/")}>查看题库</a>
+        <a class="button-link secondary" href={withBase("/articles/")}>看内容范式</a>
+      </div>
+      <div class="hero-metrics">
+        <div>
+          <strong>{allQuestions.length}</strong>
+          <span>示例题目</span>
+        </div>
+        <div>
+          <strong>{topics.length}</strong>
+          <span>高频专题</span>
+        </div>
+        <div>
+          <strong>{allArticles.length}</strong>
+          <span>长文种子</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Latest Questions</p>
+        <h2>最新面试题</h2>
+      </div>
+      <p>每道题都按“标准回答 + 追问 + 误区 + 岗位适配”组织，方便你直接扩写成内容。</p>
+    </div>
+    <div class="section-grid cards-3">
+      {latestQuestions.map((entry) => (
+        <QuestionCard entry={entry} />
+      ))}
+    </div>
+  </section>
+
+  <section class="page-wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Topics</p>
+        <h2>高频专题</h2>
+      </div>
+      <p>专题页是聚合流量的核心，适合把同类题目和长文整理成持续可更新的内容落地页。</p>
+    </div>
+    <div class="section-grid cards-3">
+      {featuredTopics.map((entry) => (
+        <TopicCard entry={entry} />
+      ))}
+    </div>
+  </section>
+
+  <section class="page-wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Long-form Content</p>
+        <h2>精选长文</h2>
+      </div>
+      <p>长文承担搜索流量和转化任务，题库则负责沉淀高频结构化素材。</p>
+    </div>
+    <div class="section-grid cards-2">
+      {featuredArticles.map((entry) => (
+        <ArticleCard entry={entry} />
+      ))}
+    </div>
+  </section>
+
+  <section class="page-wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Publishing Flow</p>
+        <h2>推荐内容工作流</h2>
+      </div>
+      <p>这不是后台产品，而是一套能让你稳定出内容的仓库结构。</p>
+    </div>
+    <div class="workflow-grid">
+      <article>
+        <strong>1. 选题</strong>
+        <p>从真实面试高频问题切入，先记问题本身，再补标准回答和常见追问。</p>
+      </article>
+      <article>
+        <strong>2. 模板化</strong>
+        <p>统一 frontmatter 和正文结构，后续可以直接转公众号文或短帖。</p>
+      </article>
+      <article>
+        <strong>3. 引流</strong>
+        <p>每个详情页都挂统一 CTA，把站内访问沉淀到你的公众号或个人号。</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin: 0.4rem 0 1rem;
+    font-size: clamp(2.5rem, 6vw, 5.1rem);
+    line-height: 0.97;
+    max-width: 11ch;
+  }
+
+  .hero-copy {
+    max-width: 58ch;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+  }
+
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .hero-metrics div {
+    padding: 1rem;
+    border-radius: 1.2rem;
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(61, 42, 21, 0.1);
+  }
+
+  .hero-metrics strong,
+  .workflow-grid strong {
+    display: block;
+    font-size: 1.6rem;
+  }
+
+  .hero-metrics span {
+    color: var(--muted);
+  }
+
+  .cards-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cards-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .workflow-grid article {
+    padding: 1.3rem;
+    border-radius: 1.5rem;
+    background: rgba(255, 250, 245, 0.85);
+    border: 1px solid var(--line);
+  }
+
+  .workflow-grid p {
+    color: var(--muted);
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 900px) {
+    .cards-3,
+    .cards-2,
+    .workflow-grid,
+    .hero-metrics {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

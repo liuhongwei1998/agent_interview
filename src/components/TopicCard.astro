@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { withBase } from "../lib/paths";
+
+const { entry } = Astro.props as { entry: CollectionEntry<"topics"> };
+---
+
+<article class="topic-card">
+  <p>{entry.data.focus}</p>
+  <h3>
+    <a href={withBase(`/topics/${entry.slug}/`)}>{entry.data.title}</a>
+  </h3>
+  <span>{entry.data.summary}</span>
+</article>
+
+<style>
+  .topic-card {
+    padding: 1.25rem;
+    border-radius: 1.4rem;
+    background: linear-gradient(135deg, rgba(255, 246, 235, 0.85), rgba(248, 234, 219, 0.92));
+    border: 1px solid var(--line);
+  }
+
+  p {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  h3 {
+    margin: 0.7rem 0 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  span {
+    color: var(--muted);
+  }
+</style>
+

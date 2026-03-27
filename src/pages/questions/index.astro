@@ -1,0 +1,58 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import QuestionCard from "../../components/QuestionCard.astro";
+import { difficultyMeta } from "../../config/site";
+import { getDifficultyLabel, sortByPublishDateDesc } from "../../lib/content";
+import { withBase } from "../../lib/paths";
+
+const questions = sortByPublishDateDesc(await getCollection("questions"));
+---
+
+<BaseLayout title="Agent 面试题库" description="结构化整理 Agent 开发相关的高频面试题。">
+  <section class="page-wrap">
+    <div class="hero-panel compact">
+      <p class="eyebrow">Question Bank</p>
+      <h1>结构化的 Agent 面试题库</h1>
+      <p>
+        这里不是题目堆积，而是按标准答案、误区、追问和岗位适配组织的内容库。
+      </p>
+      <div class="pill-row">
+        {Object.keys(difficultyMeta).map((slug) => (
+          <a href={withBase(`/questions/difficulty/${slug}/`)}>
+            {getDifficultyLabel(slug)}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-wrap">
+    <div class="section-grid list-grid">
+      {questions.map((entry) => (
+        <QuestionCard entry={entry} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .compact h1 {
+    margin: 0.45rem 0 0.8rem;
+  }
+
+  .compact p:last-child {
+    color: var(--muted);
+  }
+
+  .list-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 900px) {
+    .list-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+

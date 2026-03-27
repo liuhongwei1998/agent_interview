@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate, getTagLabel } from "../lib/content";
+import { withBase } from "../lib/paths";
+
+const { entry } = Astro.props as { entry: CollectionEntry<"articles"> };
+---
+
+<article class="article-card">
+  <p class="meta">{formatDate(entry.data.publishDate)}</p>
+  <h3>
+    <a href={withBase(`/articles/${entry.slug}/`)}>{entry.data.title}</a>
+  </h3>
+  <p>{entry.data.summary}</p>
+  <div class="tags">
+    {entry.data.tags.map((tag) => (
+      <a href={withBase(`/tags/${tag}/`)}>{getTagLabel(tag)}</a>
+    ))}
+  </div>
+</article>
+
+<style>
+  .article-card {
+    padding: 1.35rem;
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, rgba(255, 250, 244, 0.98), rgba(247, 238, 229, 0.98));
+    border: 1px solid var(--line);
+  }
+
+  .meta {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  h3 {
+    margin: 0.8rem 0 0.6rem;
+    font-size: 1.28rem;
+  }
+
+  h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  p {
+    color: var(--muted);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .tags a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+</style>
+

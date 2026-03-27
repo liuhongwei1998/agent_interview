@@ -1,0 +1,61 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAllTags, getTagDescription, getTagLabel } from "../../lib/content";
+import { withBase } from "../../lib/paths";
+
+const questions = await getCollection("questions");
+const articles = await getCollection("articles");
+const tags = getAllTags(questions, articles);
+---
+
+<BaseLayout title="标签聚合" description="按标签查看题库和文章。">
+  <section class="page-wrap">
+    <div class="hero-panel compact">
+      <p class="eyebrow">Tag Directory</p>
+      <h1>标签聚合页</h1>
+      <p>标签比栏目更灵活，适合补齐横向主题和搜索词覆盖。</p>
+    </div>
+  </section>
+
+  <section class="page-wrap">
+    <div class="tag-grid">
+      {tags.map((tag) => (
+        <a class="tag-card" href={withBase(`/tags/${tag}/`)}>
+          <strong>{getTagLabel(tag)}</strong>
+          <span>{getTagDescription(tag)}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tag-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .tag-card {
+    display: grid;
+    gap: 0.45rem;
+    padding: 1.2rem;
+    text-decoration: none;
+    color: var(--ink);
+    border-radius: 1.4rem;
+    border: 1px solid var(--line);
+    background: rgba(255, 251, 246, 0.85);
+  }
+
+  .tag-card span {
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .tag-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+

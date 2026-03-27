@@ -1,0 +1,87 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate, getDifficultySlug, getTagLabel } from "../lib/content";
+import { withBase } from "../lib/paths";
+
+const { entry } = Astro.props as { entry: CollectionEntry<"questions"> };
+---
+
+<article class="question-card">
+  <div class="topline">
+    <a class="difficulty" href={withBase(`/questions/difficulty/${getDifficultySlug(entry.data.difficulty)}/`)}>
+      {entry.data.difficulty}
+    </a>
+    <time datetime={entry.data.publishDate.toISOString()}>
+      {formatDate(entry.data.publishDate)}
+    </time>
+  </div>
+  <h3>
+    <a href={withBase(`/questions/${entry.slug}/`)}>{entry.data.title}</a>
+  </h3>
+  <p>{entry.data.summary}</p>
+  <div class="tags">
+    {entry.data.tags.map((tag) => (
+      <a href={withBase(`/tags/${tag}/`)}>{getTagLabel(tag)}</a>
+    ))}
+  </div>
+</article>
+
+<style>
+  .question-card {
+    padding: 1.35rem;
+    border-radius: 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 20px 40px rgba(58, 40, 21, 0.06);
+  }
+
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .difficulty {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(211, 141, 69, 0.18);
+    font-weight: 700;
+  }
+
+  h3 {
+    margin: 1rem 0 0.65rem;
+    font-size: 1.3rem;
+    line-height: 1.3;
+  }
+
+  h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1.15rem;
+  }
+
+  .tags a {
+    text-decoration: none;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+  }
+</style>
+

@@ -1,0 +1,77 @@
+---
+import { getCollection } from "astro:content";
+import ArticleCard from "../../components/ArticleCard.astro";
+import QuestionCard from "../../components/QuestionCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAllTags, getTagDescription, getTagLabel, sortByPublishDateDesc } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const questions = await getCollection("questions");
+  const articles = await getCollection("articles");
+  return getAllTags(questions, articles).map((tag) => ({
+    params: { tag }
+  }));
+}
+
+const { tag } = Astro.params;
+const questions = sortByPublishDateDesc(await getCollection("questions")).filter((entry) =>
+  entry.data.tags.includes(tag ?? "")
+);
+const articles = sortByPublishDateDesc(await getCollection("articles")).filter((entry) =>
+  entry.data.tags.includes(tag ?? "")
+);
+---
+
+<BaseLayout
+  title={`${getTagLabel(tag ?? "")} 内容聚合`}
+  description={getTagDescription(tag ?? "")}
+>
+  <section class="page-wrap">
+    <div class="hero-panel compact">
+      <p class="eyebrow">Tag Hub</p>
+      <h1>{getTagLabel(tag ?? "")}</h1>
+      <p>{getTagDescription(tag ?? "")}</p>
+    </div>
+  </section>
+
+  <section class="page-wrap stack">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Questions</p>
+        <h2>相关题目</h2>
+      </div>
+    </div>
+    <div class="section-grid list-grid">
+      {questions.map((entry) => (
+        <QuestionCard entry={entry} />
+      ))}
+    </div>
+  </section>
+
+  <section class="page-wrap stack">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Articles</p>
+        <h2>相关文章</h2>
+      </div>
+    </div>
+    <div class="section-grid list-grid">
+      {articles.map((entry) => (
+        <ArticleCard entry={entry} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .list-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 900px) {
+    .list-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+

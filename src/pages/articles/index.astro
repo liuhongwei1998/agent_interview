@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+import ArticleCard from "../../components/ArticleCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { sortByPublishDateDesc } from "../../lib/content";
+
+const articles = sortByPublishDateDesc(await getCollection("articles"));
+---
+
+<BaseLayout title="Agent 内容长文" description="围绕 Agent 面试题延展出来的专题和长文内容。">
+  <section class="page-wrap">
+    <div class="hero-panel compact">
+      <p class="eyebrow">Long-form Articles</p>
+      <h1>把题库扩成专题长文</h1>
+      <p>长文用于承接搜索流量和建立认知，题库则提供持续更新的内容弹药。</p>
+    </div>
+  </section>
+
+  <section class="page-wrap">
+    <div class="section-grid list-grid">
+      {articles.map((entry) => (
+        <ArticleCard entry={entry} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .list-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 900px) {
+    .list-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+

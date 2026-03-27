@@ -1,0 +1,86 @@
+---
+import { getCollection } from "astro:content";
+import ArticleCard from "../../components/ArticleCard.astro";
+import QuestionCard from "../../components/QuestionCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { sortByPublishDateDesc } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const topics = await getCollection("topics");
+  return topics.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry }
+  }));
+}
+
+const { entry } = Astro.props;
+const questions = sortByPublishDateDesc(await getCollection("questions")).filter((item) =>
+  item.data.tags.includes(entry.slug)
+);
+const articles = sortByPublishDateDesc(await getCollection("articles")).filter((item) =>
+  item.data.tags.includes(entry.slug)
+);
+const { Content } = await entry.render();
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.summary}>
+  <section class="detail-shell stack">
+    <article class="stack">
+      <p class="eyebrow">Topic Hub</p>
+      <h1>{entry.data.title}</h1>
+      <p>{entry.data.summary}</p>
+      <div class="meta-row">
+        <span>{entry.data.focus}</span>
+        <span>{questions.length} 道题目</span>
+        <span>{articles.length} 篇长文</span>
+      </div>
+    </article>
+
+    <article class="prose">
+      <Content />
+    </article>
+
+    <section class="box stack">
+      <div class="section-head inside">
+        <div>
+          <p class="eyebrow">Related Questions</p>
+          <h2>关联题目</h2>
+        </div>
+      </div>
+      <div class="section-grid list-grid">
+        {questions.map((item) => (
+          <QuestionCard entry={item} />
+        ))}
+      </div>
+    </section>
+
+    <section class="box stack">
+      <div class="section-head inside">
+        <div>
+          <p class="eyebrow">Related Articles</p>
+          <h2>关联长文</h2>
+        </div>
+      </div>
+      <div class="section-grid list-grid">
+        {articles.map((item) => (
+          <ArticleCard entry={item} />
+        ))}
+      </div>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .inside {
+    margin-bottom: 0;
+  }
+
+  .list-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prose :global(h2) {
+    margin-top: 2rem;
+  }
+</style>
+

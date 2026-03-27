@@ -1,0 +1,102 @@
+---
+import { primaryNav, siteConfig } from "../config/site";
+import { withBase } from "../lib/paths";
+---
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={withBase("/")}>
+      <span class="brand-mark">AI</span>
+      <span>
+        <strong>{siteConfig.title}</strong>
+        <small>面试题 + 内容转化</small>
+      </span>
+    </a>
+    <nav>
+      {primaryNav.map((item) => (
+        <a href={withBase(item.href)}>{item.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--paper) 82%, white 18%);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .wrap {
+    width: min(1120px, calc(100vw - 2rem));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 0;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .brand strong,
+  .brand small {
+    display: block;
+  }
+
+  .brand small {
+    color: var(--muted);
+    font-size: 0.78rem;
+    margin-top: 0.15rem;
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 2.65rem;
+    height: 2.65rem;
+    border-radius: 0.8rem;
+    background: linear-gradient(140deg, var(--accent), var(--accent-2));
+    color: #1f1408;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  nav a:hover {
+    color: var(--ink);
+  }
+
+  @media (max-width: 720px) {
+    .wrap {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    nav {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>
+

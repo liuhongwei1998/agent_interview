@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../config/site";
+---
+
+<BaseLayout title="关于这个项目" description="项目定位、内容策略与转化路径说明。">
+  <section class="detail-shell stack">
+    <article class="stack">
+      <p class="eyebrow">About This Site</p>
+      <h1>这是一个内容站，不是 SaaS 后台</h1>
+      <p>
+        它的目标是稳定沉淀 Agent 开发相关的面试题、答案框架和专题文章，再把阅读流量导向你的公众号或个人号。
+      </p>
+    </article>
+
+    <section class="box">
+      <h2>项目定位</h2>
+      <p>
+        第一阶段采用 Markdown 驱动。这样你可以先把内容质量做出来，不被后台系统、采集流程和复杂工程分散注意力。
+      </p>
+    </section>
+
+    <section class="box">
+      <h2>转化动作</h2>
+      <p>
+        当前全站统一使用 <code>{siteConfig.ctaLabel}</code> 作为 CTA。你只需要把配置里的链接替换成真实落地页即可。
+      </p>
+    </section>
+
+    <section class="box">
+      <h2>后续扩展</h2>
+      <p>
+        等内容跑顺之后，可以继续加搜索、阅读量统计、二维码组件、AI 辅助初稿生成和更细的内容生产面板。
+      </p>
+    </section>
+  </section>
+</BaseLayout>

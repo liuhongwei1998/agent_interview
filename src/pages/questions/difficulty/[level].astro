@@ -1,0 +1,53 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import QuestionCard from "../../../components/QuestionCard.astro";
+import { difficultyMeta } from "../../../config/site";
+import { getDifficultyLabel, getDifficultySlug, sortByPublishDateDesc } from "../../../lib/content";
+
+export function getStaticPaths() {
+  return Object.keys(difficultyMeta).map((level) => ({
+    params: { level }
+  }));
+}
+
+const { level } = Astro.params;
+const questions = sortByPublishDateDesc(await getCollection("questions")).filter(
+  (entry) => getDifficultySlug(entry.data.difficulty) === level
+);
+const label = getDifficultyLabel(level ?? "");
+---
+
+<BaseLayout
+  title={`${label} Agent 面试题`}
+  description={`按难度查看 ${label} Agent 面试题。`}
+>
+  <section class="page-wrap">
+    <div class="hero-panel compact">
+      <p class="eyebrow">Difficulty View</p>
+      <h1>{label}题目</h1>
+      <p>适合按内容深度规划你的发布节奏：先发中阶通识，再补高阶系统设计。</p>
+    </div>
+  </section>
+
+  <section class="page-wrap">
+    <div class="section-grid list-grid">
+      {questions.map((entry) => (
+        <QuestionCard entry={entry} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .list-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 900px) {
+    .list-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
