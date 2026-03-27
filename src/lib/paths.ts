@@ -1,6 +1,10 @@
 export function withBase(path: string) {
-  const base = import.meta.env.BASE_URL;
-  const normalized = path.startsWith("/") ? path.slice(1) : path;
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+  if (path === "/") {
+    return `${base}/`;
+  }
+
+  const normalized = path.startsWith("/") ? path : `/${path}`;
   return `${base}${normalized}`;
 }
-
